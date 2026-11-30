@@ -7,7 +7,7 @@ namespace Moli.Net;
 
 public static class MoliInstaller
 {
-    public const string DefaultVersion = "1.1.26";
+    public const string DefaultVersion = "1.1.28";
 
     public static async Task<string> InstallAsync(string version = DefaultVersion, CancellationToken cancellationToken = default)
     {
@@ -15,7 +15,7 @@ public static class MoliInstaller
         var linux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
         if (!windows && !linux) throw new PlatformNotSupportedException("Automatic Moli installation supports Windows and Linux. Supply ExecutablePath on other platforms.");
         if (!System.Version.TryParse(version, out var parsed) || parsed.Build < 0 || parsed.Revision >= 0)
-            throw new ArgumentException("Use a three-part Moli release version, for example 1.1.26.", nameof(version));
+            throw new ArgumentException("Use a three-part Moli release version, for example 1.1.28.", nameof(version));
         var architecture = RuntimeInformation.OSArchitecture switch
         {
             Architecture.X64 => "x86_64",
